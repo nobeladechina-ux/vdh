@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eglise Vase d'Honneur Bénin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96B;
+      --gold-dark: #8B6914;
+      --navy: #0B1A35;
+      --navy-mid: #12274F;
+      --navy-light: #1A3568;
+      --white: #FFFFFF;
+      --cream: #F9F5EC;
+      --text: #2C2C2C;
+      --text-light: #6B6B6B;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Jost', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(11, 26, 53, 0.97) !important;
+      backdrop-filter: blur(12px);
+      padding: 0.6rem 0;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    }
+    .navbar.scrolled {
+      padding: 0.4rem 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .navbar-brand img { height: 54px; }
+    .navbar-brand span {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    .navbar-brand small {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85) !important;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem !important;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; right: 50%;
+      height: 1px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+    .nav-link:hover::after { left: 0.9rem; right: 0.9rem; }
+    .dropdown-menu {
+      background: var(--navy);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 0;
+      padding: 0.5rem 0;
+      margin-top: 0;
+    }
+    .dropdown-item {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      padding: 0.55rem 1.4rem;
+      transition: all 0.2s;
+    }
+    .dropdown-item:hover { background: rgba(201,168,76,0.1); color: var(--gold); }
+    .btn-offrande {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy) !important;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.5rem 1.2rem;
+      border: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .btn-offrande:hover {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(201,168,76,0.4);
+    }
+
+    /* ── HERO SLIDER ── */
+    .hero-carousel { height: 70vh; min-height: 420px; }
+    .carousel-item { height: 70vh; }
+    .hero-slide {
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .hero-slide::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(11,26,53,0.88) 0%, rgba(11,26,53,0.4) 100%);
+    }
+    .slide-bg-1 { background-image: url('https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?w=1920&q=80'); }
+    .slide-bg-2 { background-image: url('https://images.unsplash.com/photo-1549737221-bef65e2604a6?w=1920&q=80'); }
+    .slide-bg-3 { background-image: url('https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=1920&q=80'); }
+    .slide-bg-4 { background-image: url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1920&q=80'); }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-overline {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 0.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-subtitle {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+    .btn-primary-gold {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border: none;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-primary-gold:hover {
+      background: var(--gold-light);
+      color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(201,168,76,0.4);
+    }
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-outline-gold:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .carousel-indicators button {
+      width: 30px; height: 2px;
+      border: none;
+      background: rgba(255,255,255,0.4);
+      transition: all 0.3s;
+      margin: 0 3px;
+    }
+    .carousel-indicators button.active { background: var(--gold); width: 50px; }
+
+    /* ── SECTION HEADERS ── */
+    .section-overline {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .section-divider {
+      width: 50px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 1rem 0 1.5rem;
+    }
+    .section-divider.center { margin: 1rem auto 1.5rem; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--navy);
+      padding: 2.5rem 0;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      display: block;
+      margin-top: 0.4rem;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(201,168,76,0.2);
+      margin: auto;
+    }
+
+    /* ── ABOUT SECTION ── */
+    .about-section { padding: 2.4rem 0; background: var(--white); }
+    .about-image-wrap { position: relative; }
+    .about-image-main {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .about-image-accent {
+      position: absolute;
+      bottom: -2rem; right: -2rem;
+      width: 220px; height: 180px;
+      object-fit: cover;
+      border: 6px solid var(--white);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .about-badge {
+      position: absolute;
+      top: 1rem; left: -1.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.8rem 1rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .about-badge strong {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+    }
+    .about-badge span {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .about-text { padding-left: 3rem; }
+    .about-lead {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--navy-mid);
+      line-height: 1.6;
+      margin-bottom: 0.8rem;
+    }
+    .about-body {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .value-item { display: flex; gap: 1rem; margin-bottom: 1.2rem; align-items: flex-start; }
+    .value-icon {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .value-title { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+    .value-desc { font-size: 0.82rem; color: var(--text-light); font-weight: 300; }
+
+    /* ── PROGRAMMES ── */
+    .programmes-section {
+      padding: 2.4rem 0;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .programmes-section::before {
+      content: 'PROGRAMMES';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: 15rem;
+      font-weight: 700;
+      color: rgba(11,26,53,0.03);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -5px;
+    }
+    .prog-card {
+      background: var(--white);
+      border: none;
+      border-radius: 0;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      height: 100%;
+      position: relative;
+    }
+    .prog-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--gold-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .prog-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+    .prog-card:hover::before { transform: scaleX(1); }
+    .prog-icon-wrap {
+      padding: 2rem 2rem 0;
+    }
+    .prog-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .prog-card .card-body { padding: 0 2rem 2rem; }
+    .prog-card .card-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.7rem;
+    }
+    .prog-card .card-text {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .prog-card .schedule {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    /* ── EGLISES FILLES ── */
+    .eglises-section { padding: 2.4rem 0; background: var(--navy); position: relative; overflow: hidden; }
+    .eglises-section::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 40%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=60') center/cover;
+      opacity: 0.06;
+    }
+    .church-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 1.2rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+    .church-card.eglise-mere {
+      background: rgba(201,168,76,0.08);
+      border: 2px solid rgba(201,168,76,0.5);
+      box-shadow: 0 0 0 1px rgba(201,168,76,0.1), 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .church-card.eglise-mere .church-name { color: var(--gold-light); }
+    .church-card.eglise-mere::after {
+      content: '★';
+      position: absolute;
+      top: 0.6rem; right: 0.7rem;
+      color: var(--gold);
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+    .church-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height 0.4s;
+    }
+    .church-card:hover {
+      background: rgba(201,168,76,0.07);
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-4px);
+    }
+    .church-card:hover::before { height: 100%; }
+    .church-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .church-city {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .church-info {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .church-loc-link {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      margin-top: 0.7rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      transition: color 0.2s;
+      width: 100%;
+    }
+    .church-loc-link:hover { color: var(--gold-light); }
+    .church-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .map-preview {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      height: 100%;
+      min-height: 500px;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .map-benin {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-embed {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      border: none;
+      filter: grayscale(20%) brightness(0.9);
+    }
+
+    /* ── FORMATIONS ── */
+    .formations-section { padding: 2.4rem 0; background: var(--white); }
+    .formation-card {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+      cursor: pointer;
+    }
+    .formation-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s;
+    }
+    .formation-card:hover .formation-bg { transform: scale(1.08); }
+    .formation-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,26,53,0.95) 0%, rgba(11,26,53,0.4) 60%, transparent 100%);
+    }
+    .formation-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.2rem;
+      transform: translateY(1rem);
+      transition: transform 0.4s;
+    }
+    .formation-card:hover .formation-content { transform: translateY(0); }
+    .formation-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .formation-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+    .formation-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      line-height: 1.7;
+      opacity: 0;
+      transition: opacity 0.4s 0.1s;
+    }
+    .formation-card:hover .formation-desc { opacity: 1; }
+    .formation-cta {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 1rem;
+      opacity: 0;
+      transition: opacity 0.4s 0.15s;
+      text-decoration: none;
+    }
+    .formation-card:hover .formation-cta { opacity: 1; }
+
+    /* ── PRIERE ── */
+    .priere-section {
+      padding: 2.4rem 0;
+      background: var(--cream);
+    }
+    .priere-form-wrap {
+      background: var(--white);
+      padding: 1.8rem;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.08);
+    }
+    .form-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .form-control, .form-select {
+      border: 1px solid rgba(11,26,53,0.12);
+      border-radius: 0;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.3s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .priere-info-card {
+      background: var(--navy);
+      padding: 1.5rem;
+      height: 100%;
+    }
+    .priere-info-card .info-icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .priere-info-card h5 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .priere-info-card p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .verse-block {
+      background: rgba(201,168,76,0.1);
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .verse-text {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--gold-light);
+      line-height: 1.7;
+    }
+    .verse-ref {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .temoignages-section {
+      padding: 2.4rem 0;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .temoignages-section::before {
+      content: '"';
+      position: absolute;
+      top: -1rem; left: 3%;
+      font-family: var(--font-display);
+      font-size: 30rem;
+      color: rgba(201,168,76,0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .temoignage-card {
+      background: var(--cream);
+      padding: 1.5rem;
+      border-bottom: 3px solid transparent;
+      transition: all 0.4s;
+      height: 100%;
+    }
+    .temoignage-card:hover {
+      border-bottom-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+    .temoignage-quote {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    .temoignage-quote::before {
+      content: '"';
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+    .temoignage-author { display: flex; align-items: center; gap: 0.6rem; }
+    .temoignage-avatar {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.8rem;
+      min-width: 36px;
+    }
+    .temoignage-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+    .temoignage-church {
+      font-size: 0.72rem;
+      color: var(--gold-dark);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 1rem; }
+
+    /* ── SOUMETTRE TEMOIGNAGE ── */
+    .submit-testimony-wrap {
+      background: var(--navy);
+      padding: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    /* ── DONNEZ SECTION ── */
+    .donnez-section {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .donnez-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=30') center/cover;
+      opacity: 0.04;
+    }
+    .donnez-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+    }
+    .donnez-title em { color: var(--gold); font-style: italic; }
+    .payment-method {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .payment-method:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+    .payment-method .pm-name { font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+    .payment-method .pm-num { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060F1F;
+      color: rgba(255,255,255,0.7);
+      padding: 5rem 0 0;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-about {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.5);
+    }
+    footer h6 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li {
+      margin-bottom: 0.6rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+    }
+    footer ul li a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer ul li a:hover { color: var(--gold); }
+    .footer-contact li { display: flex; gap: 0.8rem; align-items: flex-start; }
+    .footer-contact li i { color: var(--gold); font-size: 0.9rem; margin-top: 0.1rem; }
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .social-link:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 1.5rem 0;
+      margin-top: 4rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .newsletter-input-group .form-control {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: var(--white);
+      border-right: none;
+    }
+    .newsletter-input-group .form-control::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-input-group .btn { border-radius: 0; padding: 0.75rem 1.2rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── MISC ── */
+    .gold-line {
+      display: inline-flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .gold-line::before, .gold-line::after {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .gold-line span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .text-gold { color: var(--gold) !important; }
+    .bg-navy { background: var(--navy) !important; }
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0; pointer-events: none;
+      transition: all 0.3s;
+      z-index: 999;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { background: var(--gold-light); transform: translateY(-3px); }
+
+    @media (max-width: 1199px) {
+      .about-text { padding-left: 1.5rem; }
+    }
+    @media (max-width: 991px) {
+      .about-text { padding-left: 0; margin-top: 1.5rem; }
+      .about-image-accent { display: none; }
+      .about-badge { top: 1rem; left: 1rem; }
+      .hero-carousel { height: 65svh; min-height: 360px; }
+      .carousel-item { height: 65svh; }
+      .priere-info-card { margin-bottom: 1rem; }
+      section { padding-left: 0.5rem; padding-right: 0.5rem; }
+    }
+    @media (max-width: 767px) {
+      .stat-divider { display: none; }
+      .priere-form-wrap { padding: 1rem; }
+      .submit-testimony-wrap { padding: 1rem; }
+      .formations-section { padding: 2rem 0; }
+      .about-section { padding: 2rem 0; }
+      .programmes-section { padding: 2rem 0; }
+      .eglises-section { padding: 2rem 0; }
+      .priere-section { padding: 2rem 0; }
+      .temoignages-section { padding: 2rem 0; }
+      .donnez-section { padding: 2rem 0; }
+      footer { padding: 2.5rem 0 0; }
+      .hero-carousel { height: 55svh; min-height: 300px; }
+      .carousel-item { height: 55svh; }
+      .hero-overline { font-size: 0.6rem; letter-spacing: 2px; margin-bottom: 0.4rem; }
+      .hero-ctas { gap: 0.5rem; }
+      .btn-primary-gold, .btn-outline-gold { padding: 0.6rem 1rem; font-size: 0.7rem; }
+      .about-image-main { height: 180px; }
+      .formation-card { height: 180px; }
+      .church-card { padding: 0.8rem; }
+      .temoignage-card { padding: 1rem; }
+      .stats-bar { padding: 1.2rem 0; }
+      .stat-number { font-size: 2rem; }
+      .section-title { font-size: clamp(1.4rem, 6vw, 2rem); }
+      .prog-icon-wrap { padding: 1rem 1rem 0; }
+      .prog-card .card-body { padding: 0 1rem 1rem; }
+      .value-item { margin-bottom: 0.6rem; }
+      .gold-line { margin-bottom: 0.6rem; }
+      .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+      .church-name { font-size: 0.82rem; }
+      .church-city { font-size: 0.6rem; }
+      .church-info { font-size: 0.65rem; }
+      .church-loc-link { font-size: 0.6rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-carousel { height: 50svh; min-height: 260px; }
+      .carousel-item { height: 50svh; }
+      .formation-card { height: 160px; }
+      .formation-name { font-size: 1.1rem; }
+      .navbar-brand span { font-size: 1rem; }
+      .submit-testimony-wrap { padding: 1rem; }
+      .priere-form-wrap { padding: 0.8rem; }
+      .temoignage-card { padding: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#accueil">
+      <div>
+        <span>Vase d'Honneur</span>
+        <small>Eglise · Bénin</small>
+      </div>
+    </a>
+    <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">À Propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#programmes">Programmes</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#formations" role="button" data-bs-toggle="dropdown">Formations</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#formations">Formation Serviteurs</a></li>
+            <li><a class="dropdown-item" href="#formations">Formation Eden (Mariage)</a></li>
+            <li><a class="dropdown-item" href="#formations">Formation Générale</a></li>
+            <li><a class="dropdown-item" href="#formations">Académie</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#eglises-filles">Eglises Filles</a></li>
+        <li class="nav-item"><a class="nav-link" href="#prieres">Requêtes de Prières</a></li>
+        <li class="nav-item"><a class="nav-link" href="#temoignages">Témoignages</a></li>
+      </ul>
+    </div>
+    <a href="#donnez" class="btn btn-offrande ms-3 d-none d-lg-block">Offrandes</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="accueil">
+  <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5500">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+    </div>
+    <div class="carousel-inner h-100">
+      <div class="carousel-item active h-100">
+        <div class="hero-slide slide-bg-1">
+          <div class="container hero-content">
+            <span class="hero-overline">Eglise Vase d'Honneur · Bénin</span>
+            <h1 class="hero-title">Vous êtes un <em>Vase</em><br>d'Honneur</h1>
+            <p class="hero-subtitle">Venez découvrir une église vivante, ancrée dans la Parole de Dieu et la puissance du Saint-Esprit, rayonnant à travers tout le Bénin.</p>
+            <div class="hero-ctas">
+              <a href="#about" class="btn-primary-gold">Découvrir l'Église</a>
+              <a href="#programmes" class="btn-outline-gold">Nos Programmes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item h-100">
+        <div class="hero-slide slide-bg-2">
+          <div class="container hero-content">
+            <span class="hero-overline">Formation & Discipulat</span>
+            <h1 class="hero-title">Formés pour <em>régner</em><br>dans sa gloire</h1>
+            <p class="hero-subtitle">L'Académie, Formation Serviteurs, Formation Eden — des programmes pour vous équiper et vous transformer.</p>
+            <div class="hero-ctas">
+              <a href="#formations" class="btn-primary-gold">Nos Formations</a>
+              <a href="#prieres" class="btn-outline-gold">Requête de Prière</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item h-100">
+        <div class="hero-slide slide-bg-3">
+          <div class="container hero-content">
+            <span class="hero-overline">Eglises Filles · Bénin</span>
+            <h1 class="hero-title">Présents dans tout<br>le <em>territoire</em></h1>
+            <p class="hero-subtitle">De Cotonou à Parakou, nos églises filles portent la flamme de l'évangile à travers les 12 départements du Bénin.</p>
+            <div class="hero-ctas">
+              <a href="#eglises-filles" class="btn-primary-gold">Voir les Eglises</a>
+              <a href="#temoignages" class="btn-outline-gold">Témoignages</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item h-100">
+        <div class="hero-slide slide-bg-4">
+          <div class="container hero-content">
+            <span class="hero-overline">Communauté & Louange</span>
+            <h1 class="hero-title">Adorons <em>ensemble</em><br>en Esprit</h1>
+            <p class="hero-subtitle">Rejoignez une communauté qui prie, qui loue et qui avance avec foi, chaque dimanche à Cotonou.</p>
+            <div class="hero-ctas">
+              <a href="#prieres" class="btn-primary-gold">Envoyer une Prière</a>
+              <a href="#donnez" class="btn-outline-gold">Faire une Offrande</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-6 col-md-3 stat-item reveal">
+        <span class="stat-number">15+</span>
+        <span class="stat-label">Eglises Filles</span>
+      </div>
+      <div class="col-md-1 d-none d-md-flex justify-content-center">
+        <div class="stat-divider"></div>
+      </div>
+      <div class="col-6 col-md-2 stat-item reveal reveal-delay-1">
+        <span class="stat-number">12</span>
+        <span class="stat-label">Départements</span>
+      </div>
+      <div class="col-md-1 d-none d-md-flex justify-content-center">
+        <div class="stat-divider"></div>
+      </div>
+      <div class="col-6 col-md-2 stat-item reveal reveal-delay-2">
+        <span class="stat-number">4</span>
+        <span class="stat-label">Formations</span>
+      </div>
+      <div class="col-md-1 d-none d-md-flex justify-content-center">
+        <div class="stat-divider"></div>
+      </div>
+      <div class="col-6 col-md-2 stat-item reveal reveal-delay-3">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Miracles</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── À PROPOS ── -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-5 reveal-left">
+        <div class="about-image-wrap">
+          <img src="https://images.unsplash.com/photo-1565967511849-76a60a516170?w=800&q=80" class="about-image-main" alt="Eglise Vase d'Honneur Bénin">
+          <div class="about-badge">
+            <strong>2010</strong>
+            <span>Fondée</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 about-text reveal-right">
+        <span class="section-overline">À Propos de Nous</span>
+        <h2 class="section-title">Une Eglise Ancrée<br>dans la <em>Gloire de Dieu</em></h2>
+        <div class="section-divider"></div>
+        <p class="about-lead">"Car dans une grande maison, il n'y a pas seulement des vases d'or et d'argent, mais aussi des vases de bois et de terre, les uns destinés à des usages honorables..." — 2 Timothée 2:20</p>
+        <p class="about-body">Eglise Vase d'Honneur Bénin est une communauté de foi fondée sur la Parole de Dieu, dédiée à l'excellence spirituelle et à la transformation des vies. Implantée à Cotonou et rayonnant à travers tout le territoire béninois, notre église accueille chaque semaine des centaines de croyants en quête d'une relation authentique avec Dieu.</p>
+        <div class="row g-3 mt-1">
+          <div class="col-sm-6">
+            <div class="value-item">
+              <div class="value-icon"><i class="bi bi-book"></i></div>
+              <div>
+                <div class="value-title">Parole & Vérité</div>
+                <div class="value-desc">Enseignements solides fondés sur les Écritures</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="value-item">
+              <div class="value-icon"><i class="bi bi-fire"></i></div>
+              <div>
+                <div class="value-title">Puissance de l'Esprit</div>
+                <div class="value-desc">Miracles, guérisons et délivrances</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="value-item">
+              <div class="value-icon"><i class="bi bi-people"></i></div>
+              <div>
+                <div class="value-title">Communauté Fraternelle</div>
+                <div class="value-desc">Famille unie dans l'amour du Christ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="value-item">
+              <div class="value-icon"><i class="bi bi-globe-americas"></i></div>
+              <div>
+                <div class="value-title">Vision Missionnaire</div>
+                <div class="value-desc">Évangéliser tout le Bénin et au-delà</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="#programmes" class="btn-primary-gold mt-3 d-inline-block">Découvrir nos Programmes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMMES ── -->
+<section id="programmes" class="programmes-section">
+  <div class="container position-relative">
+    <div class="text-center mb-4 reveal">
+      <div class="gold-line justify-content-center">
+        <span>Vie de l'Eglise</span>
+      </div>
+      <h2 class="section-title">Nos <em>Programmes</em></h2>
+      <div class="section-divider center"></div>
+      <p class="text-muted" style="max-width:520px; margin: 0 auto; font-size: 0.88rem; font-weight: 300;">Des temps de rencontre réguliers pour grandir ensemble dans la foi, la prière et la communion fraternelle.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-3 reveal reveal-delay-1">
+        <div class="prog-card card h-100">
+          <div class="prog-icon-wrap">
+            <div class="prog-icon"><i class="bi bi-sunrise"></i></div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Culte Dominical</h5>
+            <p class="card-text">Venez vivre un culte puissant chaque dimanche matin. Louange, adoration, Parole et prière se conjuguent pour vous édifier.</p>
+            <div class="schedule"><i class="bi bi-calendar3"></i>Dimanche · 09h00 – 12h00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3 reveal reveal-delay-2">
+        <div class="prog-card card h-100">
+          <div class="prog-icon-wrap">
+            <div class="prog-icon"><i class="bi bi-moon-stars"></i></div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Veillée de Prières</h5>
+            <p class="card-text">Chaque vendredi soir, rejoignez-nous pour une nuit de prière intense, d'intercession et de percées spirituelles.</p>
+            <div class="schedule"><i class="bi bi-calendar3"></i>Vendredi · 21h00 – 01h00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3 reveal reveal-delay-3">
+        <div class="prog-card card h-100">
+          <div class="prog-icon-wrap">
+            <div class="prog-icon"><i class="bi bi-lightning-charge"></i></div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Samedi des Miracles</h5>
+            <p class="card-text">Un service mensuel dédié aux miracles, guérisons et délivrances. Des signes et prodiges se manifestent régulièrement.</p>
+            <div class="schedule"><i class="bi bi-calendar3"></i>1er Samedi du mois · 15h00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-3 reveal reveal-delay-4">
+        <div class="prog-card card h-100">
+          <div class="prog-icon-wrap">
+            <div class="prog-icon"><i class="bi bi-people-fill"></i></div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Étude Biblique</h5>
+            <p class="card-text">Approfondissez votre connaissance des Écritures dans nos groupes d'étude hebdomadaires animés par nos anciens.</p>
+            <div class="schedule"><i class="bi bi-calendar3"></i>Mercredi · 18h30 – 20h00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EGLISES FILLES ── -->
+<section id="eglises-filles" class="eglises-section">
+  <div class="container position-relative" style="z-index:1">
+    <div class="row align-items-end mb-4 reveal">
+      <div class="col-lg-7">
+        <span class="section-overline text-gold">Réseau National</span>
+        <h2 class="section-title" style="color:var(--white)">Nos Eglises <em>Filles</em> au Bénin</h2>
+        <div class="section-divider"></div>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; font-weight:300; line-height:1.8; margin:0;">Présents dans les 12 départements du Bénin, nos églises filles forment un réseau vibrant portant la Parole de Dieu aux quatre coins du pays.</p>
+      </div>
+      <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:0.9rem 1.2rem;display:inline-block;">
+          <p style="color:rgba(255,255,255,0.6);font-size:0.78rem;margin:0;font-weight:300;">
+            <i class="bi bi-info-circle text-gold me-2"></i>
+            Planter une église dans votre ville ? <a href="#prieres" style="color:var(--gold);">Contactez-nous</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eglise Mère — pleine largeur -->
+    <div class="row g-2 mb-2">
+      <div class="col-12 reveal">
+        <div class="church-card eglise-mere d-flex flex-wrap align-items-center gap-3">
+          <div style="flex:1;min-width:180px;">
+            <span class="church-tag" style="margin-bottom:0.3rem;">★ Eglise Mère</span>
+            <div class="church-name" style="font-size:1.05rem;">VH Cotonou Cadjehoun</div>
+            <div class="church-city">Cotonou · Littoral</div>
+          </div>
+          <div style="flex:2;min-width:200px;">
+            <div class="church-info">
+              <i class="bi bi-geo-alt-fill text-gold me-1"></i>Route de l'Aéroport, Cadjehoun
+              &nbsp;·&nbsp;
+              <i class="bi bi-clock text-gold me-1"></i>Dim. 09h00 &amp; 11h00 · Mer. 18h30 · Ven. 21h00
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Cadjehoun+Cotonou+Benin" target="_blank" class="church-loc-link" style="margin-top:0;padding-top:0;border-top:none;width:auto;">
+            <i class="bi bi-geo-alt"></i>Voir la carte
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eglises Filles — 5 colonnes × 2 lignes = 10 églises -->
+    <div class="row g-2" style="--bs-gutter-x:0.5rem;">
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;" class="reveal reveal-delay-1">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Akpakpa</div>
+          <div class="church-city">Cotonou · Littoral</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h30</div>
+          <a href="https://maps.google.com/?q=Akpakpa+Cotonou+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Abomey-Calavi</div>
+          <div class="church-city">Atlantique</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h00</div>
+          <a href="https://maps.google.com/?q=Abomey-Calavi+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Porto-Novo</div>
+          <div class="church-city">Ouémé</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h30</div>
+          <a href="https://maps.google.com/?q=Porto-Novo+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Parakou</div>
+          <div class="church-city">Borgou</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 10h00</div>
+          <a href="https://maps.google.com/?q=Parakou+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Bohicon</div>
+          <div class="church-city">Zou</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h00</div>
+          <a href="https://maps.google.com/?q=Bohicon+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Lokossa</div>
+          <div class="church-city">Mono</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h30</div>
+          <a href="https://maps.google.com/?q=Lokossa+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Natitingou</div>
+          <div class="church-city">Atacora</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h00</div>
+          <a href="https://maps.google.com/?q=Natitingou+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Kandi</div>
+          <div class="church-city">Alibori</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h30</div>
+          <a href="https://maps.google.com/?q=Kandi+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Ouidah</div>
+          <div class="church-city">Atlantique</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h30</div>
+          <a href="https://maps.google.com/?q=Ouidah+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg" style="min-width:0;">
+        <div class="church-card">
+          <span class="church-tag">Eglise Fille</span>
+          <div class="church-name">VH Djougou</div>
+          <div class="church-city">Donga</div>
+          <div class="church-info"><i class="bi bi-clock text-gold me-1"></i>Dim. 09h00</div>
+          <a href="https://maps.google.com/?q=Djougou+Benin" target="_blank" class="church-loc-link"><i class="bi bi-geo-alt"></i>Localisation</a>
+        </div>
+      </div>
+    </div><!-- /row filles -->
+  </div>
+</section>
+
+<!-- ── FORMATIONS ── -->
+<section id="formations" class="formations-section">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <div class="gold-line justify-content-center">
+        <span>Discipulat & Équipement</span>
+      </div>
+      <h2 class="section-title">Nos <em>Formations</em></h2>
+      <div class="section-divider center"></div>
+      <p class="text-muted mx-auto" style="max-width:540px;font-size:0.88rem;font-weight:300;">Des programmes structurés pour former, équiper et envoyer des disciples de Christ solides et efficaces dans tous les domaines de la vie.</p>
+    </div>
+    <div class="row g-3">
+      <!-- Serviteurs -->
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+        <div class="formation-card">
+          <div class="formation-bg" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80')"></div>
+          <div class="formation-overlay"></div>
+          <div class="formation-content">
+            <span class="formation-tag">Leadership</span>
+            <div class="formation-name">Formation<br>Serviteurs</div>
+            <p class="formation-desc">Programme de formation pour les serviteurs et leaders de l'église. Apprenez à servir avec excellence, intégrité et puissance dans le ministère.</p>
+            <a href="#prieres" class="formation-cta">S'inscrire <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <!-- Eden -->
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+        <div class="formation-card">
+          <div class="formation-bg" style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80')"></div>
+          <div class="formation-overlay"></div>
+          <div class="formation-content">
+            <span class="formation-tag">Mariage & Famille</span>
+            <div class="formation-name">Formation<br>Eden</div>
+            <p class="formation-desc">Préparation au mariage selon les principes bibliques. Construire un foyer qui reflète l'amour de Christ pour son Eglise. Pour les fiancés et couples.</p>
+            <a href="#prieres" class="formation-cta">S'inscrire <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <!-- Formation Générale -->
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+        <div class="formation-card">
+          <div class="formation-bg" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80')"></div>
+          <div class="formation-overlay"></div>
+          <div class="formation-content">
+            <span class="formation-tag">Foi & Vie Chrétienne</span>
+            <div class="formation-name">Formation<br>Générale</div>
+            <p class="formation-desc">Formation de base pour tout croyant désireux d'approfondir sa foi, comprendre les fondamentaux de la vie chrétienne et grandir dans la grâce.</p>
+            <a href="#prieres" class="formation-cta">S'inscrire <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <!-- Académie -->
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-4">
+        <div class="formation-card">
+          <div class="formation-bg" style="background-image:url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80')"></div>
+          <div class="formation-overlay"></div>
+          <div class="formation-content">
+            <span class="formation-tag">Théologie & Discipulat</span>
+            <div class="formation-name">Académie<br>Vase d'Honneur</div>
+            <p class="formation-desc">L'école de discipulat de Vase d'Honneur. Devenez un disciple accompli, équipé pour enseigner la Parole et transformer votre génération.</p>
+            <a href="#prieres" class="formation-cta">S'inscrire <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- CTA Inscription -->
+    <div class="text-center mt-4 reveal">
+      <div style="background:var(--cream);padding:1.8rem 2rem;border-left:4px solid var(--gold);">
+        <p class="mb-1" style="font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Prochaine session</p>
+        <h4 style="font-family:var(--font-display);font-size:1.5rem;color:var(--navy);font-weight:700;">Inscriptions ouvertes pour toutes les formations</h4>
+        <p style="font-size:0.85rem;color:var(--text-light);font-weight:300;max-width:500px;margin:0.6rem auto 1.2rem;">Places limitées. Soumettez une demande pour recevoir les détails d'inscription.</p>
+        <a href="#prieres" class="btn-primary-gold">Demander une Inscription</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REQUÊTES DE PRIÈRES ── -->
+<section id="prieres" class="priere-section">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <div class="gold-line justify-content-center">
+        <span>Intercession</span>
+      </div>
+      <h2 class="section-title">Requêtes de <em>Prières</em></h2>
+      <div class="section-divider center"></div>
+      <p class="text-muted mx-auto" style="max-width:500px;font-size:0.88rem;font-weight:300;">Soumettez vos besoins de prière. Notre équipe d'intercesseurs se mobilise pour prier avec vous et pour vous.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 reveal-left">
+        <div class="priere-info-card d-flex flex-column h-100">
+          <div class="info-icon"><i class="bi bi-shield-fill"></i></div>
+          <h5>Votre Prière<br>Compte</h5>
+          <p>Chaque demande est reçue avec amour et confidentialité par notre équipe de prière. Nous croyons en un Dieu qui répond.</p>
+          <p>Que ce soit pour la santé, la famille, les finances, la délivrance ou tout autre besoin — soumettez votre requête.</p>
+          <div class="verse-block mt-auto">
+            <p class="verse-text">"Ne vous inquiétez de rien, mais en toutes choses faites connaître vos besoins à Dieu par des prières et des supplications."</p>
+            <span class="verse-ref">— Philippiens 4:6</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8 reveal-right">
+        <div class="priere-form-wrap">
+          <h5 style="font-family:var(--font-display);font-size:1.2rem;color:var(--navy);font-weight:700;margin-bottom:1rem;">Soumettez votre Requête</h5>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">Nom complet *</label>
+              <input type="text" class="form-control" placeholder="Votre nom et prénom">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Téléphone / WhatsApp</label>
+              <input type="tel" class="form-control" placeholder="+229 XX XX XX XX">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="votre@email.com">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Ville / Eglise Fille</label>
+              <select class="form-select">
+                <option value="">Sélectionnez votre ville</option>
+                <option>Cotonou</option>
+                <option>Abomey-Calavi</option>
+                <option>Porto-Novo</option>
+                <option>Parakou</option>
+                <option>Bohicon</option>
+                <option>Lokossa</option>
+                <option>Natitingou</option>
+                <option>Autre ville</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Catégorie de Prière</label>
+              <select class="form-select">
+                <option value="">Type de requête</option>
+                <option>Santé & Guérison</option>
+                <option>Famille & Mariage</option>
+                <option>Finances & Emploi</option>
+                <option>Délivrance</option>
+                <option>Enfants & Maternité</option>
+                <option>Ministère & Vocation</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Votre Requête de Prière *</label>
+              <textarea class="form-control" rows="3" placeholder="Décrivez votre besoin de prière... Toutes les informations restent confidentielles."></textarea>
+            </div>
+            <div class="col-12">
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="consentPriere">
+                <label class="form-check-label" for="consentPriere" style="font-size:0.8rem;color:var(--text-light);">
+                  J'accepte que mon témoignage de réponse à la prière soit partagé anonymement pour encourager la communauté.
+                </label>
+              </div>
+              <button class="btn-primary-gold w-100" onclick="alert('Votre requête a été soumise. Nous prions avec vous !')">
+                <i class="bi bi-send me-2"></i>Envoyer ma Requête de Prière
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TÉMOIGNAGES ── -->
+<section id="temoignages" class="temoignages-section">
+  <div class="container position-relative">
+    <div class="text-center mb-4 reveal">
+      <div class="gold-line justify-content-center">
+        <span>Gloire à Dieu</span>
+      </div>
+      <h2 class="section-title">Leurs <em>Témoignages</em></h2>
+      <div class="section-divider center"></div>
+      <p class="text-muted mx-auto" style="max-width:520px;font-size:0.88rem;font-weight:300;">Des vies transformées, des miracles accomplis, des familles restaurées. La gloire de Dieu se manifeste au sein de notre église.</p>
+    </div>
+
+    <!-- Témoignages Cards — 6 colonnes × 1 ligne = 6 témoignages -->
+    <div class="row g-2 mb-3" style="--bs-gutter-x:0.5rem;">
+
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1 d-flex">
+        <div class="temoignage-card d-flex flex-column w-100">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="temoignage-quote">Après trois séances de prière au Samedi des Miracles, ma maladie incurable a disparu. Les examens médicaux ne montrent plus rien. Dieu est vivant !</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">JK</div>
+            <div>
+              <span class="temoignage-name">Jean-Koffi A.</span>
+              <span class="temoignage-church">VH Cotonou</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2 d-flex">
+        <div class="temoignage-card d-flex flex-column w-100">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="temoignage-quote">Grâce à la Formation Eden, mon mari et moi avons retrouvé l'amour et la paix que Dieu avait préparés pour notre foyer.</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">MA</div>
+            <div>
+              <span class="temoignage-name">Marie-Ange D.</span>
+              <span class="temoignage-church">VH Porto-Novo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3 d-flex">
+        <div class="temoignage-card d-flex flex-column w-100">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="temoignage-quote">L'Académie a transformé ma foi. Je mène maintenant des études bibliques dans mon quartier à Parakou avec assurance et conviction.</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">SK</div>
+            <div>
+              <span class="temoignage-name">Samuel K.</span>
+              <span class="temoignage-church">VH Parakou</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-4 d-flex">
+        <div class="temoignage-card d-flex flex-column w-100">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="temoignage-quote">Après 8 ans d'attente, Dieu m'a accordé la maternité suite aux prières d'intercession de l'église. Ma fille a aujourd'hui 2 ans !</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">EG</div>
+            <div>
+              <span class="temoignage-name">Esther G.</span>
+              <span class="temoignage-church">VH Abomey-Calavi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1 d-flex">
+        <div class="temoignage-card d-flex flex-column w-100">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="temoignage-quote">La Formation Serviteurs a révélé ma vocation. Je dirige maintenant un groupe de maison de 25 personnes à Bohicon. Gloire à Dieu !</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">DH</div>
+            <div>
+              <span class="temoignage-name">David H.</span>
+              <span class="temoignage-church">VH Bohicon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2 d-flex">
+        <div class="temoignage-card d-flex flex-column w-100">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="temoignage-quote">Mon entreprise était en faillite. En revenant à la dîme, Dieu a retourné ma situation en moins de 6 mois. Toute gloire à lui !</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">PL</div>
+            <div>
+              <span class="temoignage-name">Pierre L.</span>
+              <span class="temoignage-church">VH Lokossa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row temoignages -->
+
+    <!-- Soumettre Témoignage -->
+    <div class="submit-testimony-wrap reveal">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <span style="font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.4rem;">Partagez</span>
+          <h4 style="font-family:var(--font-display);font-size:1.5rem;color:var(--white);font-weight:700;margin-bottom:0.6rem;">Dieu a agi dans<br><em style="color:var(--gold);">votre vie</em> ?</h4>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.7;">Partagez votre témoignage pour encourager la communauté et rendre gloire à Dieu.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label" style="color:rgba(255,255,255,0.6);">Votre Nom</label>
+              <input type="text" class="form-control" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.1);color:var(--white);" placeholder="Prénom Nom">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" style="color:rgba(255,255,255,0.6);">Votre Ville</label>
+              <select class="form-select" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.1);color:var(--white);">
+                <option style="background:var(--navy);">Sélectionnez</option>
+                <option style="background:var(--navy);">Cotonou</option>
+                <option style="background:var(--navy);">Abomey-Calavi</option>
+                <option style="background:var(--navy);">Porto-Novo</option>
+                <option style="background:var(--navy);">Parakou</option>
+                <option style="background:var(--navy);">Autre</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label" style="color:rgba(255,255,255,0.6);">Votre Témoignage</label>
+              <textarea class="form-control" rows="3" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.1);color:var(--white);" placeholder="Racontez ce que Dieu a fait pour vous..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-primary-gold" onclick="alert('Merci pour votre témoignage. Gloire à Dieu !')">
+                <i class="bi bi-megaphone me-2"></i>Soumettre mon Témoignage
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DONNEZ ── -->
+<section id="donnez" class="donnez-section">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <span class="section-overline">Dîmes & Offrandes</span>
+        <h2 class="donnez-title">Soutenez<br>l'<em>Œuvre</em><br>de Dieu</h2>
+        <div class="section-divider" style="width:60px;height:2px;background:var(--gold);margin:1.5rem 0;"></div>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.9;">Vos dîmes et offrandes permettent de soutenir les programmes, les formations, les missions et l'extension du Royaume de Dieu au Bénin.</p>
+        <div class="verse-block mt-3">
+          <p class="verse-text">"Donnez, et il vous sera donné : on versera dans votre sein une bonne mesure, pressée, secouée et qui déborde."</p>
+          <span class="verse-ref">— Luc 6:38</span>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="payment-method">
+              <i class="bi bi-phone" style="font-size:2rem;color:var(--gold);display:block;margin-bottom:0.8rem;"></i>
+              <div class="pm-name">MTN MoMo</div>
+              <div class="pm-num">+229 XX XX XX XX</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="payment-method">
+              <i class="bi bi-phone" style="font-size:2rem;color:var(--gold);display:block;margin-bottom:0.8rem;"></i>
+              <div class="pm-name">Moov Money</div>
+              <div class="pm-num">+229 XX XX XX XX</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="payment-method">
+              <i class="bi bi-credit-card" style="font-size:2rem;color:var(--gold);display:block;margin-bottom:0.8rem;"></i>
+              <div class="pm-name">Carte Bancaire</div>
+              <div class="pm-num">Visa · Mastercard</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="payment-method">
+              <i class="bi bi-bank" style="font-size:2rem;color:var(--gold);display:block;margin-bottom:0.8rem;"></i>
+              <div class="pm-name">Virement Bancaire</div>
+              <div class="pm-num">BCEAO · Ecobank</div>
+            </div>
+          </div>
+          <div class="col-12">
+            <a href="#" class="btn-primary-gold d-block text-center" style="padding:1rem;">
+              <i class="bi bi-heart-fill me-2"></i>Faire une Offrande en Ligne
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-logo">Vase d'Honneur <span style="color:rgba(255,255,255,0.3);font-size:1rem;">· Bénin</span></div>
+        <p class="footer-about">Une église ancrée dans la Parole de Dieu, rayonnant la gloire de Christ à travers tout le Bénin. Depuis Cotonou jusqu'aux confins du pays, nous portons le feu de l'Évangile.</p>
+        <div class="social-links">
+          <a class="social-link" href="#"><i class="bi bi-facebook"></i></a>
+          <a class="social-link" href="#"><i class="bi bi-youtube"></i></a>
+          <a class="social-link" href="#"><i class="bi bi-instagram"></i></a>
+          <a class="social-link" href="#"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6>Navigation</h6>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#about">À Propos</a></li>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#formations">Formations</a></li>
+          <li><a href="#eglises-filles">Eglises Filles</a></li>
+          <li><a href="#prieres">Prières</a></li>
+          <li><a href="#temoignages">Témoignages</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <h6>Formations</h6>
+        <ul>
+          <li><a href="#formations">Formation Serviteurs</a></li>
+          <li><a href="#formations">Formation Eden (Mariage)</a></li>
+          <li><a href="#formations">Formation Générale</a></li>
+          <li><a href="#formations">Académie Vase d'Honneur</a></li>
+        </ul>
+        <h6 class="mt-4">Horaires</h6>
+        <ul>
+          <li>Dimanche · 09h00</li>
+          <li>Mercredi · 18h30</li>
+          <li>Vendredi · 21h00</li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6>Contact</h6>
+        <ul class="footer-contact">
+          <li><i class="bi bi-geo-alt-fill"></i>Rte de l'Aéroport, Cadjehoun, Cotonou, Bénin</li>
+          <li><i class="bi bi-telephone-fill"></i>+229 XX XX XX XX</li>
+          <li><i class="bi bi-envelope-fill"></i>contact@vasehonneur.bj</li>
+          <li><i class="bi bi-globe"></i>www.vasehonneur.bj</li>
+        </ul>
+        <h6 class="mt-4">Newsletter</h6>
+        <div class="input-group newsletter-input-group">
+          <input type="email" class="form-control" placeholder="Votre email">
+          <button class="btn btn-offrande" type="button"><i class="bi bi-send"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>© 2025 Eglise Vase d'Honneur Bénin. Tous droits réservés.</span>
+      <span>Fait avec <i class="bi bi-heart-fill text-gold"></i> pour la gloire de Dieu</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('mainNavbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => sectionObserver.observe(s));
+
+  // Counter animation
+  const counters = document.querySelectorAll('.stat-number');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.animated) {
+        e.target.dataset.animated = true;
+        const target = e.target.textContent;
+        if (target.includes('+') || !isNaN(parseInt(target))) {
+          const num = parseInt(target);
+          if (!isNaN(num)) {
+            let current = 0;
+            const step = Math.ceil(num / 40);
+            const timer = setInterval(() => {
+              current = Math.min(current + step, num);
+              e.target.textContent = current + (target.includes('+') ? '+' : '');
+              if (current >= num) clearInterval(timer);
+            }, 40);
+          }
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+</script>
+</body>
+</html>
